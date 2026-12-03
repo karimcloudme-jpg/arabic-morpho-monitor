@@ -113,3 +113,17 @@ python3 src/morpho_reader.py
 ### الترخيص
 
 MIT.
+## Liquidation feed (Base, market-wide)
+
+`src/liq_log.py` polls `eth_getLogs` for Morpho's `Liquidate` event on Base and appends every
+event to `liquidations.jsonl`, then rewrites `liquidations_summary.json`
+(total, 24h, 7d, per-market, top callers). Read-only, stdlib only.
+
+```bash
+python3 src/liq_log.py --since-days 7 --once   # backfill
+python3 src/liq_log.py                         # keep polling every 60 s
+```
+
+Measured on 2026-12-03: **140 liquidations in 7 days** (45 in the last 24 h) across 23 markets.
+The event signature is `Liquidate(bytes32,address,address,uint256,uint256,uint256,uint256,uint256)` —
+five trailing `uint256`, not six; the longer signature matches nothing on-chain.
