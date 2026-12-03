@@ -3,6 +3,7 @@
 > **تقديم إلى:** Base Ecosystem / Base Grants · Optimism Retro Funding · Arbitrum DAO Grants
 > **المبلغ المطلوب:** $5,000 لمدة 3 أشهر
 > **الحالة:** أداة تعمل الآن على السلسلة الحقيقية، مفتوحة المصدر.
+> **المستودع:** https://github.com/karimcloudme-jpg/arabic-morpho-monitor
 
 ---
 
@@ -79,6 +80,7 @@
 ## 8) الفريق
 
 **Karim Bouchibane** — مطوّر فردي، يعمل على Morpho/Base منذ أشهر، بنى المحرّك واللوحة والفاحص بالكامل.
+- GitHub: https://github.com/karimcloudme-jpg/arabic-morpho-monitor
 - البريد: karimcloudme@gmail.com
 - الهاتف: +974 6699 9180
 - الموقع: قطر (UTC+3)

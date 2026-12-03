@@ -4,6 +4,7 @@
 
 **Grant requested:** $5,000 USD over 3 months
 **Live now:** http://147.93.59.145:37553/
+**Repository:** https://github.com/karimcloudme-jpg/arabic-morpho-monitor
 **Applicant:** Karim Bouchibane · karimcloudme@gmail.com · +974 6699 9180 · Qatar (UTC+3)
 
 ---
@@ -91,6 +92,7 @@ No salary line beyond development hours; no marketing spend; no token, no fund, 
 
 **Karim Bouchibane** — independent developer, Qatar (UTC+3).
 Built the reader, the dashboard, the early-warning engine and the integrity checker end to end.
+GitHub: https://github.com/karimcloudme-jpg/arabic-morpho-monitor
 Email: karimcloudme@gmail.com · Phone: +974 6699 9180
 
 No team, no company, no marketing department. One developer who needed this tool in Arabic and built it.
