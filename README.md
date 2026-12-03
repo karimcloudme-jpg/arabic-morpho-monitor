@@ -12,7 +12,7 @@ Live demo: <http://147.93.59.145:37553/> · English application: <http://147.93.
 
 ### What it does
 
-Reads Morpho Blue market state **directly from the chain** (`market(bytes32)`), decodes the struct with no external libraries, and renders a single static HTML page in Arabic (RTL) that explains every number in place: LLTV, utilization, health factor, liquidation bonus.
+Reads lending-market state **directly from the chain** — Morpho Blue (`market(bytes32)`) and Aave v3 (`getReserveData(address)`) — decodes the structs with no external libraries, and renders a single static HTML page in Arabic (RTL) that explains every number in place: LLTV, utilization, health factor, liquidation bonus, supply/borrow APY.
 
 - **No JavaScript.** One page, readable on any phone, works with JS disabled.
 - **No signup, no wallet, no tracking.**
@@ -31,10 +31,11 @@ Reads Morpho Blue market state **directly from the chain** (`market(bytes32)`), 
 ### Quick start
 
 ```bash
-git clone https://github.com/<user>/arabic-morpho-monitor.git
+git clone https://github.com/karimcloudme-jpg/arabic-morpho-monitor.git
 cd arabic-morpho-monitor
-python3 src/morpho_reader.py            # reads 42 Base markets via public RPC
-RPC_URL=https://your-rpc python3 src/morpho_reader.py
+python3 src/morpho_reader.py            # 42 Morpho markets on Base
+python3 src/aave_reader.py              # Aave v3 reserves on Base
+RPC_URL=https://your-rpc python3 src/aave_reader.py
 ```
 
 Sample output (real, reproducible):
@@ -45,6 +46,20 @@ cbBTC/USDC 86%      supply 1,624,998,511.06  borrow 1,421,644,542.22  util 87.49
 WETH/USDC 86%       supply   100,633,461.21  borrow    88,093,102.45  util 87.54%  lltv 86.00%
 ```
 
+### Aave v3 — same reader, different protocol
+
+```
+Aave v3 · chainId 8453 · block 65382936 · pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5
+
+asset             supplied          borrowed    util  supply APY  borrow APY
+USDC        182,493,696.15    168,506,464.11  92.34%       4.61%       5.57%
+WETH            102,044.59         79,543.22  77.95%       1.30%       1.97%
+cbBTC             3,580.39             89.56   2.50%       0.01%       0.63%
+wstETH            8,558.31             89.52   1.05%       0.00%       0.01%
+```
+
+APYs are compounded from Aave's per-second ray rates over 31,536,000 seconds — not copied from any API.
+
 ### The integrity finding
 
 While measuring a second deployment we found a Morpho-interface contract on Arbitrum reporting **$45.85B borrowed across 15 markets**. The real total for Morpho on Arbitrum, per DefiLlama, is **$116M** — a **395× discrepancy**. The dashboard's design follows from that: *a number is shown only after it survives a check*. Details: [`docs/finding-arbitrum-395x.md`](docs/finding-arbitrum-395x.md).
@@ -52,7 +67,8 @@ While measuring a second deployment we found a Morpho-interface contract on Arbi
 ### Layout
 
 ```
-src/morpho_reader.py   standalone on-chain reader (stdlib only)
+src/morpho_reader.py   standalone Morpho reader (stdlib only)
+src/aave_reader.py     standalone Aave v3 reader (stdlib only)
 data/markets.json      42 Base markets: id, label, oracle, feeds, decimals, LLTV
 docs/application-en.md grant application (English)
 docs/application-ar.md grant application (Arabic)
