@@ -3,6 +3,7 @@
 ### A fully Arabic, zero-JavaScript dashboard for the Morpho lending market on Base — with a data-integrity checker that catches impossible on-chain numbers before anyone acts on them.
 
 **Grant requested:** $5,000 USD over 3 months
+**Target programs:** Ethereum Foundation ESP · Arbitrum Foundation Grants · Optimism Retro Funding
 **Live now:** http://147.93.59.145:37553/
 **Repository:** https://github.com/karimcloudme-jpg/arabic-morpho-monitor
 **Applicant:** Karim Bouchibane · karimcloudme@gmail.com · +974 6699 9180 · Qatar (UTC+3)

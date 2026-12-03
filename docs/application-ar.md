@@ -1,6 +1,6 @@
 # طلب منحة — لوحة مراقبة Morpho بالعربية (Arabic Morpho Monitor)
 
-> **تقديم إلى:** Base Ecosystem / Base Grants · Optimism Retro Funding · Arbitrum DAO Grants
+> **تقديم إلى:** Ethereum Foundation ESP · Arbitrum Foundation Grants · Optimism Retro Funding
 > **المبلغ المطلوب:** $5,000 لمدة 3 أشهر
 > **الحالة:** أداة تعمل الآن على السلسلة الحقيقية، مفتوحة المصدر.
 > **المستودع:** https://github.com/karimcloudme-jpg/arabic-morpho-monitor
